@@ -2,7 +2,7 @@
 // não coloque aqui senha nem chave do Gemini (a chave vai na aba Gestão, dentro da página).
 window.ESTUDO_CONFIG = {
   // 1) ID do cliente OAuth do Google Cloud (termina em .apps.googleusercontent.com). Veja o LEIA-ME, passo 3.
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "330349299921-gb0lvc2hkqtdepnp2kijbnh1ouqbisbh.apps.googleusercontent.com",
 
   // 2) Códigos dos e-mails liberados. Entre na página com sua conta Google: ela mostra o código do seu e-mail.
   //    Copie entre aspas, um por linha, separados por vírgula. O código não revela o e-mail.
