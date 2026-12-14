@@ -1,0 +1,15 @@
+// Configuração da página de estudo. Este arquivo fica PÚBLICO no GitHub:
+// não coloque aqui senha nem chave do Gemini (a chave vai na aba Gestão, dentro da página).
+window.ESTUDO_CONFIG = {
+  // 1) ID do cliente OAuth do Google Cloud (termina em .apps.googleusercontent.com). Veja o LEIA-ME, passo 3.
+  GOOGLE_CLIENT_ID: "",
+
+  // 2) Códigos dos e-mails liberados. Entre na página com sua conta Google: ela mostra o código do seu e-mail.
+  //    Copie entre aspas, um por linha, separados por vírgula. O código não revela o e-mail.
+  ALLOWED_EMAIL_HASHES: [
+    // "cole_o_codigo_aqui",
+  ],
+
+  // 3) Deixe true. Só mude para false se quiser testar sem login.
+  EXIGIR_LOGIN: true
+};
