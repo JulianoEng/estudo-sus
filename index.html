@@ -299,7 +299,7 @@ V.referencias=()=>{const out=[el('h1',null,'Referências'),el('p',{cls:'lead'},'
  return out;};
 
 /* ===== MÓDULO LIVROS: área de gestão + chat que pesquisa nos livros do próprio usuário ===== */
-const CFG=()=>Object.assign({key:'',gmodel:'gemini-2.5-flash',folder:''},store.get('cfg',{}));
+const CFG=()=>Object.assign({key:'',gmodel:'gemini-3.5-flash-lite',folder:''},store.get('cfg',{}));
 const saveCfg=c=>store.set('cfg',c);
 /* Login Google e acesso ao Drive (Google Identity Services) */
 const C0=window.ESTUDO_CONFIG||{};
@@ -342,7 +342,7 @@ async function retrieve(terms,k){const ch=await getAll('chunks');if(!ch.length)r
 /* respostas */
 async function ask(messages,sys,onText){const c=CFG();if(!c.key)throw new Error('Coloque sua chave do Gemini na aba Gestão.');
  const body={systemInstruction:{parts:[{text:sys}]},contents:messages.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}))};
- const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(c.gmodel||'gemini-2.5-flash')+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body:JSON.stringify(body)});
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(c.gmodel||'gemini-3.5-flash-lite')+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error('O Gemini recusou: '+((j.error&&j.error.message)||r.status));const t=((j.candidates||[])[0]||{}).content;const text=t?t.parts.map(p=>p.text||'').join(''):'';onText&&onText(text);return text;}
 async function keywords(q){const sys='Você ajuda a buscar trechos em livros-texto de medicina (fisiologia e patologia, que podem estar em português ou inglês). Devolva SOMENTE uma lista de 8 a 14 termos de busca, separados por vírgula, em português e em inglês, com sinônimos técnicos, para a pergunta a seguir. Nada além da lista.';
  try{const t=await ask([{role:'user',content:q}],sys);return t.split(/[,\n]/).map(x=>x.trim()).filter(Boolean).slice(0,16)}catch(e){return [q]}}
