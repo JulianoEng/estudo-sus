@@ -7,7 +7,7 @@ window.ESTUDO_CONFIG = {
   // 2) Códigos dos e-mails liberados. Entre na página com sua conta Google: ela mostra o código do seu e-mail.
   //    Copie entre aspas, um por linha, separados por vírgula. O código não revela o e-mail.
   ALLOWED_EMAIL_HASHES: [
-    // "1ba5b96af01216609c4842cad2df68fe1ff624eb64631f2332ba497f251a437e",
+    "1ba5b96af01216609c4842cad2df68fe1ff624eb64631f2332ba497f251a437e",
   ],
 
   // 3) Deixe true. Só mude para false se quiser testar sem login.
