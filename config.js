@@ -10,6 +10,7 @@ window.ESTUDO_CONFIG = {
     "1ba5b96af01216609c4842cad2df68fe1ff624eb64631f2332ba497f251a437e",
   ],
 
-  // 3) Deixe true. Só mude para false se quiser testar sem login.
-  EXIGIR_LOGIN: true
+  // 3) false = página aberta, sem tela de login (decisão de 15/12/2026).
+  //    O login do Google continua só na hora de ler os livros do Drive, na aba Gestão.
+  EXIGIR_LOGIN: false
 };
