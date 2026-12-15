@@ -89,7 +89,7 @@ main.wide{max-width:1400px}
 .dash .card,.dash .col>.card{margin:0}.col{display:grid;gap:14px;align-content:start;min-width:0}
 .pn{min-width:0}.pnh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pnh h3{margin:0}.pnh span{color:var(--mut);font-size:13px}
 .slicers{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.slicers{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}}.slicers select,.slicers input{width:100%}
-.chips.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips.sc .chip{white-space:nowrap}
+.chips.sc .chip{white-space:nowrap}@media(max-width:640px){.chips.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
 .fxrow{align-items:center;margin:0 0 14px}.fxrow .f{font-size:13px;color:var(--mut);font-weight:600}.chip.fx{min-height:34px;padding:5px 11px;font-size:13px}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px}.lnk{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:4px;text-decoration:underline}
 .kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}@media(min-width:900px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -102,7 +102,7 @@ main.wide{max-width:1400px}
 .vl{font-size:12px;text-align:center;padding:5px 0 2px;border-top:1px solid var(--line);white-space:nowrap}
 .off .vt i,.off .ht i{background:var(--acc2)}.on .vl,.on .hl{font-weight:700;color:var(--acc)}
 .vb.dis .vcol{cursor:default}.vb.dis .vt i{background:var(--acc2)}
-.hscroll{overflow-x:auto}.hscroll .vb{min-width:640px;height:200px}
+.vb.many .vv{writing-mode:vertical-rl;transform:rotate(180deg);height:58px;text-align:left;margin:0 auto}.hscroll{overflow-x:auto}.hscroll .vb.many{min-width:760px;height:240px}
 .hb{display:grid;gap:2px}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) 72px;grid-template-areas:"l v" "t t";gap:2px 8px;align-items:center;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:6px 6px;border-radius:8px;cursor:pointer;min-height:44px}
 @media(min-width:700px){.hrow{grid-template-columns:minmax(0,46%) minmax(0,1fr) 78px;grid-template-areas:"l t v"}}
@@ -228,6 +228,7 @@ function tile(t,s,h){return el('button',{cls:'tile',type:'button',on:{click:()=>
 function locVals(d){if(!state.loc)return null;if(!d.uf)return null;const ids=REG[state.loc]||[state.loc];return ids.reduce((s,u)=>s+d.uf[D.UFS.indexOf(u)],0);}
 function locName(){return REG[state.loc]?'Região '+state.loc:(UFN[state.loc]||'Brasil');}
 /* ===== PAINEL (estilo Power BI: gráficos que se filtram entre si) ===== */
+const TOT=Array.isArray(D.total)?D.total[D.total.length-1]:D.total;
 const AGS={m1:"<1","1a4":"1–4","5a9":"5–9","10a14":"10–14","15a19":"15–19","20a29":"20–29","30a39":"30–39","40a49":"40–49","50a59":"50–59","60a69":"60–69","70a79":"70–79","80+":"80+"};
 const cfmt=n=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(n);
 const pct=(a,b)=>b?(100*a/b).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'–';
@@ -244,7 +245,7 @@ function hbars(items,o){const mx=Math.max(1,...items.map(x=>x.v));const any=item
   el('span',{cls:'hl'},x.tag?cidTag(x.tag):null,x.label),el('span',{cls:'ht'},el('i',{style:'width:'+Math.max(.5,100*x.v/mx)+'%'})),el('span',{cls:'hv'},fmt(x.v)));tipOn(b,x.tip||[x.label,fmt(x.v)+' internações']);return b}));}
 /* colunas */
 function vbars(items,o){const mx=Math.max(1,...items.map(x=>x.v));const any=items.some(x=>x.on);
- return el('div',{cls:'vb'+(o.dis?' dis':''),style:'--n:'+items.length},...items.map(x=>{const b=el('button',{type:'button',cls:'vcol'+(x.on?' on':'')+(any&&!x.on?' off':''),'data-f':o.id+':'+x.key,'aria-pressed':x.on?'true':'false','aria-label':x.full+': '+fmt(x.v),...(o.dis?{disabled:''}:{}),on:{click:()=>o.click(x)}},
+ return el('div',{cls:'vb'+(o.dis?' dis':'')+(items.length>14?' many':''),style:'--n:'+items.length},...items.map(x=>{const b=el('button',{type:'button',cls:'vcol'+(x.on?' on':'')+(any&&!x.on?' off':''),'data-f':o.id+':'+x.key,'aria-pressed':x.on?'true':'false','aria-label':x.full+': '+fmt(x.v),...(o.dis?{disabled:''}:{}),on:{click:()=>o.click(x)}},
   el('span',{cls:'vv'},cfmt(x.v)),el('span',{cls:'vt'},el('i',{style:'height:'+Math.max(1,100*x.v/mx)+'%'})),el('span',{cls:'vl'},x.label));tipOn(b,x.tip||[x.full,fmt(x.v)+' internações']);return b}));}
 function edu(m,u,q){return el('div',{cls:'edu'},m?el('p',null,el('b',null,'O que mostra: '),m):null,u?el('p',null,el('b',null,'Como usar: '),u):null,q?el('p',null,el('b',null,'Para pensar: '),q):null);}
 function panel(title,sub,...body){return el('section',{cls:'card pn'},el('div',{cls:'pnh'},el('h3',null,title,sub?helpBtn(sub,title):null)),...body);}
@@ -332,7 +333,7 @@ V.doencas=()=>{
   act.length?el('div',{cls:'chips fxrow'},el('span',{cls:'f'},'Filtros ativos:'),...act):null,
   kp,
   el('div',{cls:'dash'},el('div',{cls:'span2'},pAge),pDis,el('div',{cls:'col'},pDet,pCap),el('div',{cls:'span2'},pUf),el('div',{cls:'span2'},det)),
-  el('p',{cls:'lead sm'},`Este painel usa os ${D.dis.length} itens da Lista de Morbidade CID-10 tabulados nesta versão. Juntos eles somam ${fmt(D.dis.reduce((s,d)=>s+d.t,0))} das ${fmt(D.total)} internações SUS de 2025 (${pct(D.dis.reduce((s,d)=>s+d.t,0),D.total)}); os demais itens ainda não foram tabulados. `,'Fonte: ',citeLink('R1','SIH/SUS 2025, tabulado em dez/2026'),' · códigos: ',citeLink('R2'),' · conceitos: ',citeLink('R3'),'. Os dados de 2025 ainda podem ser atualizados pelo DATASUS.'));
+  el('p',{cls:'lead sm'},`Este painel usa os ${D.dis.length} itens da Lista de Morbidade CID-10 tabulados nesta versão. Juntos eles somam ${fmt(D.dis.reduce((s,d)=>s+d.t,0))} das ${fmt(TOT)} internações SUS de 2025 (${pct(D.dis.reduce((s,d)=>s+d.t,0),TOT)}); os demais itens ainda não foram tabulados. `,'Fonte: ',citeLink('R1','SIH/SUS 2025, tabulado em dez/2026'),' · códigos: ',citeLink('R2'),' · conceitos: ',citeLink('R3'),'. Os dados de 2025 ainda podem ser atualizados pelo DATASUS.'));
 };
 
 function toggleAge(a){state.ages=state.ages.includes(a)?state.ages.filter(x=>x!==a):[...state.ages,a];saveR();}
