@@ -509,12 +509,12 @@ V.gestao=()=>{const c=CFG();const out=el('div');const sess=store.get('sess',{});
  const hashOut=el('p',{cls:'sem'});const emailIn=el('input',{type:'text',placeholder:'email@gmail.com',style:'width:100%'});
  drawHave();
  out.append(el('h1',null,'Área de gestão'),
-  el('div',{cls:'card'},el('h3',null,'Sua conta'),el('p',{style:'margin:0 0 8px'},sess.email?'Entrou como '+sess.email+'.':'Login desligado nesta cópia.'),sess.email?el('button',{cls:'btn ghost',type:'button',on:{click:()=>{store.set('sess',{});try{google.accounts.id.disableAutoSelect()}catch(e){}location.reload()}}},'Sair'):null),
+  C0.EXIGIR_LOGIN!==true?null:el('div',{cls:'card'},el('h3',null,'Sua conta'),el('p',{style:'margin:0 0 8px'},sess.email?'Entrou como '+sess.email+'.':'Login desligado nesta cópia.'),sess.email?el('button',{cls:'btn ghost',type:'button',on:{click:()=>{store.set('sess',{});try{google.accounts.id.disableAutoSelect()}catch(e){}location.reload()}}},'Sair'):null),
   el('div',{cls:'card'},el('h3',null,'Chave do Gemini e livros'),el('label',{cls:'f'},'Chave de API do Gemini (fica só neste navegador; nunca vai para o GitHub)'),key,el('label',{cls:'f',style:'margin-top:8px'},'Modelo do Gemini'),gm,
    el('div',{style:'margin-top:10px'},el('label',{cls:'f'},'Pasta dos livros no Google Drive'),fold),el('div',{cls:'row',style:'margin-top:10px'},save,listBtn),msg),
   el('div',{cls:'card'},el('h3',null,'Livros no Drive'),files,prog,el('label',{cls:'f',style:'margin-top:10px'},'Ou escolha um PDF deste aparelho'),local),
   el('div',{cls:'card'},el('h3',null,'Preparados neste aparelho'),have,el('p',{cls:'sem'},'O preparo lê o PDF uma vez e guarda o texto só neste navegador. No tablet ou no celular, entre na página, abra esta aba e prepare a partir do mesmo link do Drive.')),
-  el('div',{cls:'card'},el('h3',null,'Liberar outra pessoa'),el('p',{style:'margin:0 0 8px'},'Digite o e-mail Google da pessoa e copie o código gerado para a lista ALLOWED_EMAIL_HASHES do arquivo config.js. O código protege o e-mail, que assim não aparece no GitHub.'),emailIn,el('div',{style:'margin-top:8px'},el('button',{cls:'btn ghost',type:'button',on:{click:async()=>{hashOut.textContent=emailIn.value.trim()?await sha(emailIn.value):''}}},'Gerar código')),hashOut));
+  C0.EXIGIR_LOGIN!==true?null:el('div',{cls:'card'},el('h3',null,'Liberar outra pessoa'),el('p',{style:'margin:0 0 8px'},'Digite o e-mail Google da pessoa e copie o código gerado para a lista ALLOWED_EMAIL_HASHES do arquivo config.js. O código protege o e-mail, que assim não aparece no GitHub.'),emailIn,el('div',{style:'margin-top:8px'},el('button',{cls:'btn ghost',type:'button',on:{click:async()=>{hashOut.textContent=emailIn.value.trim()?await sha(emailIn.value):''}}},'Gerar código')),hashOut));
  return out;};
 
 /* ===== LOGIN (Google Identity Services) ===== */
@@ -523,7 +523,7 @@ function jwtPayload(t){const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/
 async function allowed(email){return (C0.ALLOWED_EMAIL_HASHES||[]).map(x=>String(x).toLowerCase()).includes(await sha(email));}
 function openApp(){const g=document.getElementById('gate');if(g)g.remove();document.body.classList.remove('locked');render(true);}
 async function startGate(){const g=document.getElementById('gate'),box=document.getElementById('gbtn'),msg=document.getElementById('gmsg');
- if(C0.EXIGIR_LOGIN===false){openApp();return}
+ if(C0.EXIGIR_LOGIN!==true){openApp();return}
  if(!C0.GOOGLE_CLIENT_ID){msg.textContent='Falta configurar o login: preencha GOOGLE_CLIENT_ID no arquivo config.js (veja o LEIA-ME).';return}
  const s=store.get('sess',{});if(s.email&&s.exp>Date.now()&&await allowed(s.email)){openApp();return}
  try{await gisReady()}catch(e){msg.textContent=e.message;return}
