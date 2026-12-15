@@ -121,6 +121,7 @@ details.card summary{cursor:pointer;font-weight:600;min-height:32px}tr.selr td{b
 #hpop{position:fixed;z-index:55;display:none;background:var(--ink);color:var(--card);border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 10px 26px rgba(0,0,0,.25)}
 .hidden{display:none!important}
 footer{color:var(--mut);font-size:13px;max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.passos>.sec:first-child{border-top:0;padding-top:0}
 </style>
 </head>
 <body>
@@ -437,7 +438,7 @@ V.comousar=()=>{const step=(n,t,d)=>el('div',{cls:'sec'},el('h3',null,el('em',nu
   el('p',{style:'margin:0 0 8px'},'Do SIH/SUS, o Sistema de Informações Hospitalares. Cada vez que um hospital interna alguém pelo SUS, ele preenche uma autorização de internação (AIH) com o diagnóstico principal e o município onde o paciente mora. O DATASUS junta tudo e publica no TabNet.',citeLink('R1'),citeLink('R3')),
   el('p',{style:'margin:0'},'Aqui estão as internações de 2025, separadas por faixa de idade, por capítulo da CID-10 e por estado de residência.')),
  el('h2',null,'Passo a passo no painel'),
- el('div',{cls:'card'},
+ el('div',{cls:'card passos'},
   step(1,'Abra o Painel','No menu de cima, toque em Painel. Você vê quatro números de resumo e os gráficos logo abaixo.'),
   step(2,'Escolha uma idade','Clique numa coluna do gráfico de faixa etária, ou use os atalhos Crianças, Adolescentes, Adultos e Idosos. Pode marcar mais de uma.'),
   step(3,'Clique em qualquer barra','Cada clique vira um filtro, e os outros gráficos se ajustam na hora. Clique de novo na mesma barra para desfazer.'),
