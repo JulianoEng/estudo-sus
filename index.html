@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8f9,#0e1517);--card:light-dark(#ffffff,#152024);--ink:light-dark(#14212b,#e6eef0);--mut:light-dark(#5b6b75,#97a8ae);
 --line:light-dark(#e1e7ea,#24343a);--acc:light-dark(#0b7a75,#3cc2b9);--accbg:light-dark(#e4f4f2,#11302f);--warn:light-dark(#a15c00,#f0b45a);--warnbg:light-dark(#fff4e2,#2c2412);
---bad:light-dark(#b4232f,#ff8a93);--badbg:light-dark(#fdecee,#341a1d);--ok:light-dark(#18794e,#62d39b);--okbg:light-dark(#e6f6ee,#12301f)}
+--bad:light-dark(#b4232f,#ff8a93);--badbg:light-dark(#fdecee,#341a1d);--ok:light-dark(#18794e,#62d39b);--okbg:light-dark(#e6f6ee,#12301f);--acc2:light-dark(#b9dcd9,#24504d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -84,6 +84,36 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--accbg)}
  table.stack td.first{display:block;text-align:left}table.stack td.first:before{content:none}
  h1{font-size:22px}
 }
+main.wide{max-width:1400px}
+.dash{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:960px){.dash{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.span2{grid-column:1/-1}}
+.dash .card,.dash .col>.card{margin:0}.col{display:grid;gap:14px;align-content:start;min-width:0}
+.pn{min-width:0}.pnh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pnh h3{margin:0}.pnh span{color:var(--mut);font-size:13px}
+.slicers{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.slicers{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}}.slicers select,.slicers input{width:100%}
+.chips.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips.sc .chip{white-space:nowrap}
+.fxrow{align-items:center;margin:0 0 14px}.fxrow .f{font-size:13px;color:var(--mut);font-weight:600}.chip.fx{min-height:34px;padding:5px 11px;font-size:13px}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}.lnk{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:4px;text-decoration:underline}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}@media(min-width:900px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;min-width:0}.kpi span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}.kpi b{display:block;font-size:22px;line-height:1.25;margin:2px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.kpi small{color:var(--mut);font-size:12.5px}
+.vb{display:grid;grid-template-columns:repeat(var(--n),minmax(30px,1fr));gap:2px;align-items:end;height:220px}
+.vcol{display:flex;flex-direction:column;align-items:stretch;height:100%;border:0;background:none;padding:0 1px;cursor:pointer;color:var(--ink);font:inherit;border-radius:6px}
+.vcol:hover{background:var(--accbg)}.vcol:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.vv{font-size:11.5px;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vt{flex:1;display:flex;align-items:flex-end;margin:3px 2px 0}.vt i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:1px}
+.vl{font-size:12px;text-align:center;padding:5px 0 2px;border-top:1px solid var(--line);white-space:nowrap}
+.off .vt i,.off .ht i{background:var(--acc2)}.on .vl,.on .hl{font-weight:700;color:var(--acc)}
+.vb.dis .vcol{cursor:default}.vb.dis .vt i{background:var(--acc2)}
+.hscroll{overflow-x:auto}.hscroll .vb{min-width:640px;height:200px}
+.hb{display:grid;gap:2px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) 72px;grid-template-areas:"l v" "t t";gap:2px 8px;align-items:center;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:6px 6px;border-radius:8px;cursor:pointer;min-height:44px}
+@media(min-width:700px){.hrow{grid-template-columns:minmax(0,46%) minmax(0,1fr) 78px;grid-template-areas:"l t v"}}
+.hrow:hover{background:var(--accbg)}.hrow:focus-visible{outline:2px solid var(--acc)}
+.hl{grid-area:l;font-size:14px;line-height:1.3;overflow-wrap:anywhere}.hv{grid-area:v;text-align:right;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ht{grid-area:t;height:12px;display:block}.ht i{display:block;height:100%;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}.seg button{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:8px 14px;cursor:pointer;min-height:40px}.seg button.on{background:var(--acc);color:#fff}
+.det.hint{border-style:dashed}.edu{background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:13.5px;color:var(--mut)}.edu p{margin:2px 0}.edu b{color:var(--ink);font-weight:600}.guia ol{margin:8px 0 0;padding-left:20px;font-size:14.5px}.guia li{margin:3px 0}.lead.sm{font-size:13px;margin:8px 0 0}
+details.card summary{cursor:pointer;font-weight:600;min-height:32px}tr.selr td{background:var(--accbg)}
+#tt{position:fixed;z-index:60;display:none;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px 10px;font-size:13px;max-width:300px}
+@media(max-width:640px){.vb{height:180px}.vv{font-size:10px}.vl{font-size:10.5px}.kpi b{font-size:18px}}
 .hidden{display:none!important}
 footer{color:var(--mut);font-size:13px;max-width:1100px;margin:0 auto;padding:0 16px 40px}
 #gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}.gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 22px;max-width:420px;width:100%;text-align:center}
@@ -100,7 +130,7 @@ body.locked header,body.locked main,body.locked footer{display:none}
   <div class="sbox"><input id="q" type="search" placeholder="Buscar doença, sintoma, termo ou CID (ex.: J21, prova do laço)" autocomplete="off" aria-label="Buscar em toda a página"><div class="sres" id="sres"></div></div>
  </div>
  <nav id="nav">
-  <a href="#inicio">Início</a><a href="#doencas">Doenças por idade</a><a href="#fichas">Fichas</a><a href="#revisar">Revisar</a><a href="#comparar">Comparar</a><a href="#glossario">Glossário</a><a href="#cid">Como ler o CID</a><a href="#livros">Livros (chat)</a><a href="#gestao">Gestão</a><a href="#conferencia">Conferência</a><a href="#referencias">Referências</a>
+  <a href="#inicio">Início</a><a href="#doencas">Painel</a><a href="#fichas">Fichas</a><a href="#revisar">Revisar</a><a href="#comparar">Comparar</a><a href="#glossario">Glossário</a><a href="#cid">Como ler o CID</a><a href="#livros">Livros (chat)</a><a href="#gestao">Gestão</a><a href="#conferencia">Conferência</a><a href="#referencias">Referências</a>
  </nav>
 </header>
 <main id="main"></main>
@@ -140,7 +170,7 @@ function citeLink(id,loc){const r=REFS[id];return el('a',{cls:'cite',href:'#refe
 function goRef(id){location.hash='#referencias';setTimeout(()=>{const e=document.getElementById('ref-'+id);if(e){e.scrollIntoView({block:'center'});e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),2500)}},60);}
 
 /* estado */
-let state={ages:store.get('ages',[]),cap:'',loc:'',comum:false,txt:''};
+let state={ages:store.get('ages',[]),cap:'',loc:'',comum:false,txt:'',sel:'',nTop:15,ufMode:'uf',tblOpen:false};
 const studied=()=>store.get('studied',{});
 const srs=()=>store.get('srs',{});
 const INT=[1,3,7,14,30];
@@ -154,7 +184,7 @@ V.inicio=()=>{const st=studied(),n=Object.keys(st).length,due=dueList().length;
  el('div',{cls:'card'},el('h3',null,'Seu progresso'),el('div',{cls:'prog'},el('i',{style:'width:'+Math.round(100*n/D.sheets.length)+'%'})),el('p',{cls:'lead',style:'margin:8px 0 0'},`${n} de ${D.sheets.length} fichas marcadas como estudadas · ${due} para revisar hoje`)),
  el('h2',null,'Por onde começar'),
  el('div',{cls:'grid'},
-  tile('Doenças por idade','Ranking de internações 2025 com filtro por faixa, capítulo e estado','#doencas'),
+  tile('Painel de doenças','Gráficos interativos de internações 2025 por idade, capítulo e estado','#doencas'),
   tile('Fichas clínicas',D.sheets.length+' doenças no roteiro de 19 itens','#fichas'),
   tile('Revisar hoje','Autoteste com revisão espaçada','#revisar'),
   tile('Comparar duas doenças','Lado a lado, item por item','#comparar'),
@@ -170,31 +200,114 @@ function tile(t,s,h){return el('button',{cls:'tile',type:'button',on:{click:()=>
 
 function locVals(d){if(!state.loc)return null;if(!d.uf)return null;const ids=REG[state.loc]||[state.loc];return ids.reduce((s,u)=>s+d.uf[D.UFS.indexOf(u)],0);}
 function locName(){return REG[state.loc]?'Região '+state.loc:(UFN[state.loc]||'Brasil');}
+/* ===== PAINEL (estilo Power BI: gráficos que se filtram entre si) ===== */
+const AGS={m1:"<1","1a4":"1–4","5a9":"5–9","10a14":"10–14","15a19":"15–19","20a29":"20–29","30a39":"30–39","40a49":"40–49","50a59":"50–59","60a69":"60–69","70a79":"70–79","80+":"80+"};
+const cfmt=n=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(n);
+const pct=(a,b)=>b?(100*a/b).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'–';
+const tt=el('div',{id:'tt',role:'tooltip'});document.body.append(tt);
+function tipOn(node,lines){node.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;tt.replaceChildren(...lines.map((l,i)=>el('div',i?null:{style:'font-weight:600'},l)));tt.style.display='block'});node.addEventListener('pointermove',e=>{const w=tt.offsetWidth,h=tt.offsetHeight;tt.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tt.style.top=(e.clientY+h+20>innerHeight?e.clientY-h-12:e.clientY+16)+'px'});node.addEventListener('pointerleave',()=>{tt.style.display='none'});}
+function matchTxt(d){const q=norm(state.txt).trim();if(!q)return true;const h=norm(d.n+' '+d.k+' '+d.c);return q.split(/\s+/).every(w=>h.includes(w))||(/^[a-z]\d{2}(\.\d)?$/.test(q)&&inRanges(q.toUpperCase(),d.c));}
+const ageIdx=()=>D.AG.map((a,i)=>state.ages.includes(a)?i:-1).filter(i=>i>=0);
+function val(d){if(state.loc)return d.uf?locVals(d):0;const ix=ageIdx();return ix.length?ix.reduce((s,i)=>s+d.a[i],0):d.t;}
+function capLabel(k){const c=D.caps[k];return `Cap. ${c.r} – ${c.n}`;}
+function setS(p){Object.assign(state,p);store.set('ages',state.ages);render();}
+/* barras horizontais */
+function hbars(items,o){const mx=Math.max(1,...items.map(x=>x.v));const any=items.some(x=>x.on);
+ return el('div',{cls:'hb'},...items.map(x=>{const b=el('button',{type:'button',cls:'hrow'+(x.on?' on':'')+(any&&!x.on?' off':''),'data-f':o.id+':'+x.key,'aria-pressed':x.on?'true':'false',on:{click:()=>o.click(x)}},
+  el('span',{cls:'hl'},x.tag?cidTag(x.tag):null,x.label),el('span',{cls:'ht'},el('i',{style:'width:'+Math.max(.5,100*x.v/mx)+'%'})),el('span',{cls:'hv'},fmt(x.v)));tipOn(b,x.tip||[x.label,fmt(x.v)+' internações']);return b}));}
+/* colunas */
+function vbars(items,o){const mx=Math.max(1,...items.map(x=>x.v));const any=items.some(x=>x.on);
+ return el('div',{cls:'vb'+(o.dis?' dis':''),style:'--n:'+items.length},...items.map(x=>{const b=el('button',{type:'button',cls:'vcol'+(x.on?' on':'')+(any&&!x.on?' off':''),'data-f':o.id+':'+x.key,'aria-pressed':x.on?'true':'false','aria-label':x.full+': '+fmt(x.v),...(o.dis?{disabled:''}:{}),on:{click:()=>o.click(x)}},
+  el('span',{cls:'vv'},cfmt(x.v)),el('span',{cls:'vt'},el('i',{style:'height:'+Math.max(1,100*x.v/mx)+'%'})),el('span',{cls:'vl'},x.label));tipOn(b,x.tip||[x.full,fmt(x.v)+' internações']);return b}));}
+function edu(m,u,q){return el('div',{cls:'edu'},m?el('p',null,el('b',null,'O que mostra: '),m):null,u?el('p',null,el('b',null,'Como usar: '),u):null,q?el('p',null,el('b',null,'Para pensar: '),q):null);}
+function panel(title,sub,...body){return el('section',{cls:'card pn'},el('div',{cls:'pnh'},el('h3',null,title),sub?el('span',null,sub):null),...body);}
+function chip(label,clear){return el('button',{type:'button',cls:'chip on fx',on:{click:clear},'aria-label':'Tirar o filtro '+label},label,' ×');}
+let txtTimer=null;
 V.doencas=()=>{
- const wrap=el('div');
- const chips=el('div',{cls:'chips'});
- D.AG.forEach(a=>chips.append(el('button',{type:'button',cls:'chip'+(state.ages.includes(a)?' on':''),on:{click:()=>{toggleAge(a)}}},AGL[a])));
- const pres=el('div',{cls:'chips',style:'margin-top:8px'},el('span',{style:'font-size:13px;color:var(--mut);align-self:center'},'Atalhos:'));
- for(const p in PRESET){const on=PRESET[p].every(a=>state.ages.includes(a));pres.append(el('button',{type:'button',cls:'chip'+(on?' on':''),on:{click:()=>{const arr=PRESET[p];if(on)state.ages=state.ages.filter(a=>!arr.includes(a));else arr.forEach(a=>{if(!state.ages.includes(a))state.ages.push(a)});saveR()}}},p));}
- pres.append(el('button',{type:'button',cls:'chip',on:{click:()=>{state.ages=[];saveR()}}},'Todas as idades'));
- const capSel=el('select',{id:'capsel',on:{change:e=>{state.cap=e.target.value;saveR()}}},el('option',{value:''},'Todos os capítulos'));
- for(const k in D.caps){if(!D.caps[k].t)continue;const c=D.caps[k];capSel.append(el('option',{value:k},`Cap. ${c.r} (${c.f}) – ${c.n}`));}
- capSel.value=state.cap;
- const locSel=el('select',{on:{change:e=>{state.loc=e.target.value;saveR()}}},el('option',{value:''},'Brasil'));
- const og=el('optgroup',{label:'Regiões (soma das UFs)'});for(const r in REG)og.append(el('option',{value:r},r));locSel.append(og);
+ const ix=ageIdx(),sel=state.sel?D.dis.find(d=>d.k===state.sel):null;
+ if(state.sel&&!sel)state.sel='';
+ /* fatias (slicers) */
+ const pres=el('div',{cls:'chips sc'});
+ for(const p in PRESET){const on=PRESET[p].length===state.ages.length&&PRESET[p].every(a=>state.ages.includes(a));pres.append(el('button',{type:'button',cls:'chip'+(on?' on':''),'data-f':'pre:'+p,on:{click:()=>setS({ages:on?[]:[...PRESET[p]]})}},p));}
+ const capSel=el('select',{'data-f':'cap','aria-label':'Capítulo da CID-10',on:{change:e=>setS({cap:e.target.value})}},el('option',{value:''},'Todos os capítulos'));
+ for(const k in D.caps){if(!D.caps[k].t)continue;const c=D.caps[k];capSel.append(el('option',{value:k},`Cap. ${c.r} (${c.f}) – ${c.n}`));}capSel.value=state.cap;
+ const locSel=el('select',{'data-f':'loc','aria-label':'Local',on:{change:e=>setS({loc:e.target.value})}},el('option',{value:''},'Brasil'));
+ const og=el('optgroup',{label:'Regiões'});for(const r in REG)og.append(el('option',{value:r},r));locSel.append(og);
  const og2=el('optgroup',{label:'Estados'});D.UFS.forEach(u=>og2.append(el('option',{value:u},UFN[u])));locSel.append(og2);locSel.value=state.loc;
- const txt=el('input',{type:'text',placeholder:'Filtrar por nome ou CID',value:state.txt,on:{input:e=>{state.txt=e.target.value;drawTable(tb)}}});
- wrap.append(el('h1',null,'Doenças por faixa etária'),
-  el('p',{cls:'lead'},'Internações pagas pelo SUS em 2025, por local de residência e diagnóstico principal. Marque uma ou mais faixas; com duas ou mais, cada coluna mostra a posição da doença naquela faixa.'),
-  el('div',{cls:'card filters'},
-   el('div',null,el('label',{cls:'f'},'Faixa etária (DATASUS)'),chips,pres),
-   el('div',null,el('label',{cls:'f'},'Capítulo da CID-10'),capSel,el('label',{cls:'f',style:'margin-top:12px'},'Local'),locSel),
-   el('div',null,el('label',{cls:'f'},'Doença ou CID'),txt,
-    state.ages.length>1?el('label',{style:'display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px'},el('input',{type:'checkbox',style:'width:22px;height:22px',...(state.comum?{checked:''}:{}),on:{change:e=>{state.comum=e.target.checked;saveR()}}}),'Só as que estão entre as 20 primeiras em todas as faixas marcadas'):null)));
- if(state.loc)wrap.append(el('div',{cls:'note'},`Por estado ou região, o DATASUS foi tabulado para ${D.dis.filter(d=>d.uf).length} doenças principais, somando todas as idades. A combinação estado × faixa etária ainda não está nesta versão; as colunas de idade continuam com os números do Brasil.`));
- const tb=el('div');wrap.append(tb);drawTable(tb);
- wrap.append(el('p',{cls:'lead',style:'font-size:13px;margin-top:10px'},'Fonte: ',citeLink('R1','SIH/SUS 2025, tabulado em dez/2026'),' · códigos: ',citeLink('R2'),' · conceitos: ',citeLink('R3'),'. Os dados de 2025 ainda podem ser atualizados pelo DATASUS.'));
- return wrap;};
+ const txt=el('input',{type:'text','data-f':'txt',placeholder:'Doença ou CID (ex.: J21)',value:state.txt,'aria-label':'Filtrar por doença ou CID',on:{input:e=>{state.txt=e.target.value;clearTimeout(txtTimer);txtTimer=setTimeout(()=>render(),300)}}});
+ const act=[];
+ if(ix.length)act.push(chip('Idade: '+ix.map(i=>AGS[D.AG[i]]).join(', '),()=>setS({ages:[]})));
+ if(state.cap)act.push(chip(capLabel(state.cap),()=>setS({cap:''})));
+ if(state.loc)act.push(chip(locName(),()=>setS({loc:''})));
+ if(sel)act.push(chip(sel.n,()=>setS({sel:''})));
+ if(state.txt.trim())act.push(chip('Busca: '+state.txt.trim(),()=>setS({txt:''})));
+ if(act.length>1)act.push(el('button',{type:'button',cls:'btn ghost sm',on:{click:()=>setS({ages:[],cap:'',loc:'',sel:'',txt:''})}},'Limpar tudo'));
+ /* conjuntos filtrados (cada gráfico ignora o próprio filtro e mostra a seleção em destaque) */
+ const base=D.dis.filter(d=>matchTxt(d)&&(!state.loc||d.uf));
+ const forDis=base.filter(d=>!state.cap||d.cap===state.cap);
+ const inSel=forDis.filter(d=>!sel||d.k===sel.k);
+ const total=inSel.reduce((s,d)=>s+val(d),0);
+ const rk=[...forDis].sort((a,b)=>val(b)-val(a));
+ /* idade */
+ const ageSet=D.dis.filter(d=>matchTxt(d)&&(!state.cap||d.cap===state.cap)&&(!sel||d.k===sel.k));
+ const ageV=D.AG.map((a,i)=>ageSet.reduce((s,d)=>s+d.a[i],0));const ageT=ageV.reduce((s,x)=>s+x,0);
+ const ageScope=ix.length&&!state.loc?ix:D.AG.map((_,i)=>i);const topAge=ageScope.reduce((b,i)=>ageV[i]>ageV[b]?i:b,ageScope[0]);
+ /* KPIs */
+ const kpi=(l,v,s)=>el('div',{cls:'kpi'},el('span',null,l),el('b',null,v),s?el('small',null,s):null);
+ const lead=rk[0];
+ const kp=el('div',{cls:'kpis'},
+  kpi(sel?'Internações desta doença':'Internações no filtro',fmt(total),state.loc?locName()+', todas as idades':(ix.length?ix.length+' faixa(s) marcada(s)':'todas as idades, Brasil')),
+  kpi('Doenças no filtro',fmt(sel?1:forDis.filter(d=>val(d)>0).length),'de '+D.dis.length+' itens tabulados'),
+  kpi(sel?'Posição no filtro':'Mais internações',sel?(rk.findIndex(d=>d.k===sel.k)+1)+'º lugar':(lead&&val(lead)?lead.n:'–'),sel?null:(lead&&val(lead)?pct(val(lead),forDis.reduce((s,d)=>s+val(d),0))+' do filtro':null)),
+  kpi('Faixa com mais internações',ageT?AGL[D.AG[topAge]]:'–',ageT?(ix.length&&!state.loc?'entre as faixas marcadas, Brasil':pct(ageV[topAge],ageT)+' do total, Brasil'):null));
+ /* gráfico de idade */
+ const pAge=panel('Internações por faixa etária',state.loc?'Brasil (o DATASUS não cruza estado com idade nestes dados)':'Clique numa ou mais faixas para filtrar o painel',
+  edu('Quantas internações aconteceram em cada faixa de idade. Cada coluna é uma faixa do DATASUS.','Clique numa coluna para filtrar o painel só por aquela idade. Clique de novo para tirar. Pode marcar várias.','Escolha uma doença na lista abaixo e veja aqui em que idade ela mais interna. Compare com outra doença.'),
+  vbars(D.AG.map((a,i)=>({key:a,label:AGS[a],full:AGL[a],v:ageV[i],on:state.ages.includes(a),tip:[AGL[a],fmt(ageV[i])+' internações',pct(ageV[i],ageT)+' da seleção']})),{id:'age',dis:!!state.loc,click:x=>setS({ages:state.ages.includes(x.key)?state.ages.filter(a=>a!==x.key):[...state.ages,x.key]})}),
+  state.loc?el('div',{cls:'note'},'Com um estado ou região escolhido, os números somam todas as idades, porque o DATASUS foi tabulado por estado sem abrir por idade. ',el('button',{type:'button',cls:'lnk',on:{click:()=>setS({loc:''})}},'Voltar para Brasil')):null);
+ /* top doenças */
+ const nTop=state.nTop||15;const shown=rk.filter(d=>val(d)>0).slice(0,nTop);
+ if(sel&&!shown.some(d=>d.k===sel.k)&&rk.some(d=>d.k===sel.k))shown.push(sel);
+ const allV=forDis.reduce((s,d)=>s+val(d),0);
+ const pDis=panel('Doenças que mais internam',(state.loc?locName():(ix.length?'Faixas marcadas':'Todas as idades'))+' · clique para destacar',
+  edu('As doenças (itens da Lista de Morbidade da CID-10) que mais internaram com os filtros escolhidos. O código colorido é o CID.','Clique numa doença para destacá-la: os outros gráficos passam a mostrar só ela. Clique de novo para voltar.',null),
+  shown.length?hbars(shown.map(d=>({key:d.k,label:d.n,tag:d.c,v:val(d),on:sel&&sel.k===d.k,tip:[d.c+' – '+d.n,fmt(val(d))+' internações',pct(val(d),allV)+' do filtro',capLabel(d.cap)]})),{id:'dis',click:x=>setS({sel:state.sel===x.key?'':x.key})}):el('p',{cls:'sem'},'Nenhuma doença com esses filtros.'),
+  rk.filter(d=>val(d)>0).length>nTop?el('button',{type:'button',cls:'btn ghost sm',style:'margin-top:8px',on:{click:()=>setS({nTop:nTop+15})}},'Mostrar mais 15'):null);
+ /* capítulos */
+ const capV={};base.forEach(d=>{capV[d.cap]=(capV[d.cap]||0)+val(d)});
+ const capItems=Object.keys(capV).filter(k=>capV[k]>0).sort((a,b)=>capV[b]-capV[a]).map(k=>({key:k,label:`${D.caps[k].r} – ${D.caps[k].n}`,v:capV[k],on:state.cap===k||(sel&&!state.cap&&sel.cap===k),tip:[capLabel(k),'Códigos '+D.caps[k].f,fmt(capV[k])+' internações']}));
+ const pCap=panel('Capítulos da CID-10','Clique para filtrar por capítulo',edu('A CID-10 agrupa as doenças em capítulos por sistema ou tipo (ex.: aparelho respiratório). Aqui aparece quanto cada capítulo interna.','Clique num capítulo para ver só as doenças dele.','Mude a faixa de idade e veja quais capítulos sobem ou descem. Para entender os códigos, abra a aba Como ler o CID.'),capItems.length?hbars(capItems,{id:'cap',click:x=>setS({cap:state.cap===x.key?'':x.key,sel:''})}):el('p',{cls:'sem'},'Sem dados.'));
+ /* estados */
+ const ufSet=D.dis.filter(d=>d.uf&&matchTxt(d)&&(!state.cap||d.cap===state.cap)&&(!sel||d.k===sel.k));
+ const ufV=D.UFS.map((u,i)=>ufSet.reduce((s,d)=>s+d.uf[i],0));
+ const byReg=state.ufMode==='reg';
+ const geo=byReg?Object.keys(REG).map(r=>({key:r,label:r==='Centro-Oeste'?'C-Oeste':r,full:'Região '+r,v:REG[r].reduce((s,u)=>s+ufV[D.UFS.indexOf(u)],0)})):D.UFS.map((u,i)=>({key:u,label:u,full:UFN[u],v:ufV[i]})).sort((a,b)=>b.v-a.v);
+ const geoT=geo.reduce((s,x)=>s+x.v,0);geo.forEach(x=>{x.on=state.loc===x.key;x.tip=[x.full,fmt(x.v)+' internações',pct(x.v,geoT)+' do Brasil nesta seleção']});
+ const seg=el('div',{cls:'seg'},el('button',{type:'button',cls:byReg?'':'on','data-f':'seg:uf',on:{click:()=>setS({ufMode:'uf'})}},'Estados'),el('button',{type:'button',cls:byReg?'on':'','data-f':'seg:reg',on:{click:()=>setS({ufMode:'reg'})}},'Regiões'));
+ const pUf=panel('Internações por local de residência','Todas as idades · clique para filtrar',edu('Quantas internações por estado ou região de residência do paciente. Os números são totais, não taxas: estados com mais gente aparecem maiores.','Use Estados ou Regiões e clique numa barra para filtrar o painel por aquele local.',null),seg,
+  sel&&!sel.uf?el('p',{cls:'sem'},'Esta doença ainda não foi tabulada por estado.'):el('div',{cls:'hscroll'},vbars(geo,{id:'geo',click:x=>setS({loc:state.loc===x.key?'':x.key})})),
+  el('p',{cls:'lead sm'},`Por estado, o DATASUS foi tabulado para ${D.dis.filter(d=>d.uf).length} itens principais da lista.`));
+ /* detalhe */
+ let pDet;
+ if(sel){const c=D.caps[sel.cap];pDet=el('section',{cls:'card pn det'},el('div',{cls:'pnh'},el('h3',null,sel.n),el('button',{type:'button',cls:'lnk',on:{click:()=>setS({sel:''})}},'Fechar')),
+  el('p',{style:'margin:0 0 8px'},cidTag(sel.c),`Capítulo ${c.r} (${c.f}) – ${c.n}`),
+  el('p',{style:'margin:0 0 10px'},`${fmt(sel.t)} internações em 2025, todas as idades. Faixa com mais internações: ${AGL[D.AG[sel.a.indexOf(Math.max(...sel.a))]]}.`),
+  el('div',{cls:'row'},sel.sh?el('button',{type:'button',cls:'btn',on:{click:()=>location.hash='#ficha-'+sel.sh}},'Abrir ficha clínica'):el('span',{cls:'sem'},'Ainda sem ficha clínica: nenhum protocolo oficial lido para ela.'),sel.sh?el('button',{type:'button',cls:'btn ghost',on:{click:()=>location.hash='#ficha-'+sel.sh}},'Estudar com autoteste'):null));}
+ else pDet=el('section',{cls:'card pn det hint'},el('h3',null,'Detalhe da doença'),el('p',{cls:'lead',style:'margin:0'},'Clique numa barra de doença para ver o código CID, o capítulo e a ficha clínica, quando existir. Todos os gráficos passam a mostrar só ela.'));
+ /* tabela */
+ const tb=el('div');drawTable(tb);
+ const det=el('details',{cls:'card',...(state.tblOpen?{open:''}:{}),on:{toggle:e=>{state.tblOpen=e.target.open}}},el('summary',null,'Tabela completa (ranking por faixa)'),
+  state.ages.length>1?el('label',{style:'display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:14px'},el('input',{type:'checkbox',style:'width:22px;height:22px',...(state.comum?{checked:''}:{}),on:{change:e=>{state.comum=e.target.checked;state.tblOpen=true;render()}}}),'Só as que estão entre as 20 primeiras em todas as faixas marcadas'):null,tb);
+ return el('div',{cls:'dashwrap'},
+  el('div',{cls:'dh'},el('div',null,el('h1',null,'Painel: doenças por faixa etária'),el('p',{cls:'lead'},'Internações pagas pelo SUS em 2025 (SIH/SUS, por local de residência e diagnóstico principal). Clique nas barras: os outros gráficos se filtram na hora.'))),
+  el('details',{cls:'card guia',...(store.get('guiaFechado',false)?{}:{open:''}),on:{toggle:e=>store.set('guiaFechado',!e.target.open)}},el('summary',null,'Como usar este painel (1 minuto)'),el('ol',null,el('li',null,'Comece pelos filtros de cima ou clique direto numa barra de qualquer gráfico.'),el('li',null,'Tudo o que você clicar vira um filtro e aparece em “Filtros ativos”. Toque no × para tirar um, ou em Limpar tudo.'),el('li',null,'Escolha uma doença para ver em que idade e onde ela mais interna, e abra a ficha clínica quando houver.'),el('li',null,'Passe o mouse sobre as barras para ver o número exato e a porcentagem.'))),
+  el('div',{cls:'card slicers'},el('div',null,el('label',{cls:'f'},'Grupos de idade'),pres),el('div',null,el('label',{cls:'f'},'Capítulo da CID-10'),capSel),el('div',null,el('label',{cls:'f'},'Local'),locSel),el('div',null,el('label',{cls:'f'},'Doença ou CID'),txt)),
+  act.length?el('div',{cls:'chips fxrow'},el('span',{cls:'f'},'Filtros ativos:'),...act):null,
+  kp,
+  el('div',{cls:'dash'},el('div',{cls:'span2'},pAge),pDis,el('div',{cls:'col'},pDet,pCap),el('div',{cls:'span2'},pUf),el('div',{cls:'span2'},det)),
+  el('p',{cls:'lead sm'},`Este painel usa os ${D.dis.length} itens da Lista de Morbidade CID-10 tabulados nesta versão. Juntos eles somam ${fmt(D.dis.reduce((s,d)=>s+d.t,0))} das ${fmt(D.total)} internações SUS de 2025 (${pct(D.dis.reduce((s,d)=>s+d.t,0),D.total)}); os demais itens ainda não foram tabulados. `,'Fonte: ',citeLink('R1','SIH/SUS 2025, tabulado em dez/2026'),' · códigos: ',citeLink('R2'),' · conceitos: ',citeLink('R3'),'. Os dados de 2025 ainda podem ser atualizados pelo DATASUS.'));
+};
+
 function toggleAge(a){state.ages=state.ages.includes(a)?state.ages.filter(x=>x!==a):[...state.ages,a];saveR();}
 function saveR(){store.set('ages',state.ages);render();}
 function drawTable(box){
@@ -214,7 +327,7 @@ function drawTable(box){
  if(state.loc)head.append(el('th',{cls:'n'},locName()+' (todas as idades)'));
  const body=el('tbody');
  list.slice(0,200).forEach((d,n)=>{
-  const tr=el('tr',{cls:'click',on:{click:()=>openDis(d)}},el('td',{'data-l':'#'},String(n+1)),el('td',{cls:'first'},cidTag(d.c),d.n,d.sh?el('span',{cls:'tag t-acc',style:'margin-left:6px'},'tem ficha'):null));
+  const tr=el('tr',{cls:'click'+(state.sel===d.k?' selr':''),on:{click:()=>{state.sel=state.sel===d.k?'':d.k;render();scrollTo({top:0,behavior:'smooth'})}}},el('td',{'data-l':'#'},String(n+1)),el('td',{cls:'first'},cidTag(d.c),d.n,d.sh?el('span',{cls:'tag t-acc',style:'margin-left:6px'},'tem ficha'):null));
   if(idx.length===0)tr.append(el('td',{cls:'n','data-l':'Todas as idades'},fmt(d.t)));
   idx.forEach(i=>tr.append(el('td',{cls:'n','data-l':AGL[D.AG[i]]},fmt(d.a[i]),el('span',{cls:'rk'},ranks[d.k][i]+'º lugar'))));
   if(idx.length>1)tr.append(el('td',{cls:'n','data-l':'Soma'},fmt(idx.reduce((s,i)=>s+d.a[i],0))));
@@ -386,7 +499,7 @@ V.gestao=()=>{const c=CFG();const out=el('div');const sess=store.get('sess',{});
  const gm=el('input',{type:'text',value:c.gmodel,style:'width:100%'});
  const fold=el('input',{type:'text',value:c.folder,placeholder:'Link da pasta do Google Drive com os PDFs',style:'width:100%'});
  const msg=el('p',{cls:'sem'});
- const save=el('button',{cls:'btn',type:'button',on:{click:()=>{const x=CFG();x.key=key.value.trim();x.gmodel=gm.value.trim()||'gemini-2.5-flash';x.folder=fold.value.trim();saveCfg(x);msg.textContent='Salvo neste navegador.'}}},'Salvar');
+ const save=el('button',{cls:'btn',type:'button',on:{click:()=>{const x=CFG();x.key=key.value.trim();x.gmodel=gm.value.trim()||'gemini-3.5-flash-lite';x.folder=fold.value.trim();saveCfg(x);msg.textContent='Salvo neste navegador.'}}},'Salvar');
  const files=el('div');const prog=el('p',{cls:'sem'});const have=el('div');
  async function drawHave(){const b=await getAll('books').catch(()=>[]);have.replaceChildren(b.length?el('ul',null,...b.map(x=>el('li',null,`${x.name} – ${x.pages} páginas, preparado em ${new Date(x.at).toLocaleDateString('pt-BR')} `,el('button',{cls:'chip',type:'button',on:{click:async()=>{await delBook(x.id);drawHave()}}},'Remover deste aparelho')))):el('p',{cls:'sem'},'Nenhum livro preparado neste aparelho ainda.'));}
  async function prep(getBytes,name,id){prog.textContent='Baixando '+name+' do Drive (livros grandes levam alguns minutos)…';try{const bytes=await getBytes();prog.textContent='Lendo o PDF…';const n=await indexPdf(bytes,name,id,(p,N)=>{prog.textContent=`Preparando ${name}: página ${p} de ${N}`});prog.textContent=`${name} pronto (${n} páginas).`;drawHave();}catch(e){prog.textContent='Não deu certo com '+name+': '+(e&&e.message||e)+' Você também pode escolher o PDF deste aparelho logo abaixo.';}}
@@ -439,9 +552,10 @@ qi.addEventListener('input',()=>{const q=norm(qi.value).trim();if(q.length<2){sr
 document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))sres.classList.remove('on')});
 qi.addEventListener('keydown',e=>{if(e.key==='Escape'){sres.classList.remove('on');qi.blur()}});
 
-function render(top){pop.style.display='none';const h=decodeURIComponent(location.hash.slice(1))||'inicio';let v;
+function render(top){pop.style.display='none';if(typeof tt!=='undefined')tt.style.display='none';const ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.f:null,ss=ae&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;const h=decodeURIComponent(location.hash.slice(1))||'inicio';let v;
  if(h.startsWith('ficha-'))v=V.ficha(h.slice(6));else if(h.startsWith('item-'))v=V.item(h.slice(5));else v=(V[h]||V.inicio)();
  const main=$('#main');main.replaceChildren(...[].concat(v).filter(x=>x!=null&&x!==false));
+ main.classList.toggle('wide',h==='doencas');if(!top&&fk){const n=main.querySelector('[data-f="'+CSS.escape(fk)+'"]');if(n){n.focus({preventScroll:true});if(ss&&n.setSelectionRange)try{n.setSelectionRange(ss[0],ss[1])}catch(e){}}}
  const key=h.startsWith('ficha-')||h.startsWith('item-')?(h.startsWith('item')?'doencas':'fichas'):h;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key));
  if(top&&h!=='referencias')scrollTo(0,0);}
