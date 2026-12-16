@@ -575,7 +575,7 @@ addEventListener('resize',hints);
 const totop=el('button',{type:'button',id:'totop','aria-label':'Voltar ao topo',title:'Voltar ao topo',on:{click:()=>scrollTo({top:0,behavior:'smooth'})}},'↑');document.body.append(totop);
 const hdr=document.querySelector('header');let hcmp=false;
 addEventListener('scroll',()=>{const y=scrollY;totop.classList.toggle('on',y>700);if(!hcmp&&y>140){hcmp=true;hdr.classList.add('hcmp')}else if(hcmp&&y<40){hcmp=false;hdr.classList.remove('hcmp')}},{passive:true});
-if(window.matchMedia){const mq=matchMedia(NARROW);const f=()=>{if(location.hash.startsWith('#doencas'))render()};if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f);}
+if(window.matchMedia){const mq=matchMedia(NARROW);const f=()=>{if(location.hash.startsWith('#doencas')&&!document.getElementById('gate'))render()};if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f);}
 render(true);
 }
 </script>

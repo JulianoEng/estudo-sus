@@ -7,7 +7,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<meta name="theme-color" content="#0b7a75">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b7a75'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f5f6,#0e1517);--card:light-dark(#ffffff,#152024);--ink:light-dark(#14212b,#e6eef0);--mut:light-dark(#5b6b75,#97a8ae);
@@ -123,6 +125,30 @@ details.card summary{cursor:pointer;font-weight:600;min-height:32px}tr.selr td{b
 footer{color:var(--mut);font-size:13px;max-width:1100px;margin:0 auto;padding:0 16px 40px}
 #gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}.gcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px 22px;max-width:420px;width:100%;text-align:center}
 body.locked header,body.locked main,body.locked footer{display:none}
+
+/* rodada 5: celular */
+html,body{overflow-x:clip}
+.chip,.chip.fx,.btn.sm,.seg button,.lnk{min-height:44px}
+details.card summary{padding:10px 0;margin:-10px 0}
+.off .vl,.off .hl,.off .vv,.off .hv{opacity:1}
+.ig{position:relative}@media(max-width:640px){.ig{min-height:32px}.ig:after{content:"";position:absolute;inset:-6px 0}}
+.sx{position:relative}.sx:before,.sx:after{position:absolute;top:0;bottom:0;width:38px;z-index:3;pointer-events:none;display:flex;align-items:center;color:var(--acc);font-size:24px;font-weight:700;opacity:0;transition:opacity .2s}
+.sx:before{content:"‹";left:0;padding-left:3px;justify-content:flex-start;background:linear-gradient(to right,var(--card) 45%,transparent)}
+.sx:after{content:"›";right:0;padding-right:3px;justify-content:flex-end;background:linear-gradient(to left,var(--card) 45%,transparent)}
+.sx.l:before,.sx.r:after{opacity:1}#navw{max-width:1100px;margin:0 auto}#navw nav{max-width:none}
+@media(max-width:640px){.sl-age .chips.sc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.sl-age .chips.sc .chip{white-space:normal;line-height:1.25}}
+.pns{font-size:12.5px;line-height:1.45;color:var(--mut);margin:-4px 0 12px}
+.hb.hc .hrow{grid-template-columns:92px minmax(0,1fr) 84px;grid-template-areas:"l t v";gap:2px 10px;min-height:44px;padding:4px 6px}
+.hb.hc .hl,.hb.hc .hv{font-size:14px}.hb.hc .ht{height:14px}.hb.hc.uf .hrow{grid-template-columns:minmax(0,42%) minmax(0,1fr) 84px}
+#totop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font:700 22px/1 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.16);display:none;align-items:center;justify-content:center;cursor:pointer}#totop.on{display:flex}
+@media(max-width:640px){header.hcmp .brand,header.hcmp .ig{display:none}header.hcmp .top{padding-top:8px}}
+button.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+body:has(main.wide) .top,body:has(main.wide) #navw{max-width:1400px}
+.hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.hero .big{font-size:30px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.tri{margin:0 0 16px;padding-left:20px}.tri li{margin:5px 0}.lnk2{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.prod{background:var(--accbg);border-color:transparent}.prod h2{margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prod p{margin:0 0 6px}
+.semf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+#nojs table{font-size:14px}
 </style>
 <script src="config.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -132,11 +158,11 @@ body.locked header,body.locked main,body.locked footer{display:none}
 <header>
  <div class="top">
   <div class="brand"><i></i>Estudo SUS<span class="yr" title="Ano e fonte dos dados do painel">Dados de 2025 · DATASUS/SIH-SUS</span></div>
-  <div class="sbox"><input id="q" type="search" placeholder="Buscar doença, sintoma, termo ou CID (ex.: J21, prova do laço)" autocomplete="off" aria-label="Buscar em toda a página"><div class="sres" id="sres"></div></div>
+  <div class="sbox"><input id="q" type="search" placeholder="Buscar doença, termo ou CID" autocomplete="off" aria-label="Buscar em toda a página"><div class="sres" id="sres"></div></div>
  </div>
- <nav id="nav">
+ <div class="sx" id="navw"><nav id="nav">
   <a href="#inicio">Início</a><a href="#doencas">Painel</a><a href="#fichas">Fichas</a><a href="#revisar">Revisar</a><a href="#comparar">Comparar</a><a href="#glossario">Glossário</a><a href="#cid">Como ler o CID</a><a href="#livros">Livros (chat)</a><a href="#gestao">Gestão</a><a href="#conferencia">Conferência</a><a href="#referencias">Referências</a>
- </nav>
+ </nav></div>
 </header>
 <main id="main"></main>
 <div id="pop" role="dialog"></div>
@@ -186,7 +212,7 @@ const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 
 /* ajuda (?) em cada aba */
 const HELP={inicio:'Ponto de partida. Mostra seu progresso e os atalhos para cada parte da página.',
-doencas:'Painel interativo. Clique nas barras de qualquer gráfico: os outros se filtram na hora. O que você escolheu aparece em Filtros ativos; toque no × para tirar.',
+doencas:'Painel interativo. Toque nas barras de qualquer gráfico: os outros se filtram na hora. O que você escolheu aparece em Filtros ativos; toque no × para tirar.',
 fichas:'Cada ficha segue o roteiro de 19 itens, sempre com a fonte oficial. Toque numa ficha para abrir.',
 ficha:'Leia os itens do roteiro. Ligue o autoteste para tentar lembrar antes de ver a resposta. Toque nos termos sublinhados para ver o significado.',
 item:'Internações desta doença por faixa de idade. Ela ainda não tem ficha clínica.',
@@ -213,6 +239,7 @@ const V={};
 V.inicio=()=>{const st=studied(),n=Object.keys(st).length,due=dueList().length;
  return [el('h1',null,'Doenças que mais internam no SUS, por idade'),
  el('p',{cls:'lead'},'Escolha as faixas etárias, veja o que mais interna, abra a ficha da doença e teste a memória. Todo número e todo conteúdo clínico mostram a fonte oficial e a página.'),
+ el('div',{cls:'card hero'},el('b',{cls:'big'},fmt(SDIS)),el('span',null,`internações em 2025 nas ${NDIS} doenças acompanhadas aqui, ${pct(SDIS,TOT)} das ${fmt(TOT)} internações pagas pelo SUS no ano. As outras doenças ainda não foram tabuladas.`),citeLink('R1','2025')),
  el('div',{cls:'card'},el('h3',null,'Seu progresso'),el('div',{cls:'prog'},el('i',{style:'width:'+Math.round(100*n/D.sheets.length)+'%'})),el('p',{cls:'lead',style:'margin:8px 0 0'},`${n} de ${D.sheets.length} fichas marcadas como estudadas · ${due} para revisar hoje`)),
  el('h2',null,'Por onde começar'),
  el('div',{cls:'grid'},
@@ -252,16 +279,22 @@ function capLabel(k){const c=D.caps[k];return `Cap. ${c.r} – ${c.n}`;}
 function setS(p){Object.assign(state,p);store.set('ages',state.ages);render();}
 /* barras horizontais */
 function hbars(items,o){const mx=Math.max(1,...items.map(x=>x.v));const any=items.some(x=>x.on);
- return el('div',{cls:'hb'},...items.map(x=>{const b=el('button',{type:'button',cls:'hrow'+(x.on?' on':'')+(any&&!x.on?' off':''),'data-f':o.id+':'+x.key,'aria-pressed':x.on?'true':'false',on:{click:()=>o.click(x)}},
+ return el('div',{cls:'hb'+(o.cls?' '+o.cls:'')},...items.map(x=>{const b=el('button',{type:'button',cls:'hrow'+(x.on?' on':'')+(any&&!x.on?' off':''),'data-f':o.id+':'+x.key,'aria-pressed':x.on?'true':'false',...(x.full?{'aria-label':x.full+': '+fmt(x.v)}:{}),on:{click:()=>o.click(x)}},
   el('span',{cls:'hl'},x.tag?cidTag(x.tag):null,x.label),el('span',{cls:'ht'},el('i',{style:'width:'+Math.max(.5,100*x.v/mx)+'%'})),el('span',{cls:'hv'},fmt(x.v)));tipOn(b,x.tip||[x.label,fmt(x.v)+' internações']);return b}));}
 /* colunas */
 function vbars(items,o){const mx=Math.max(1,...items.map(x=>x.v));const any=items.some(x=>x.on);
  return el('div',{cls:'vb'+(o.dis?' dis':'')+(o.cls?' '+o.cls:'')+(items.length>14?' many':''),style:'--n:'+items.length},...items.map(x=>{const b=el('button',{type:'button',cls:'vcol'+(x.on?' on':'')+(any&&!x.on?' off':''),'data-f':o.id+':'+x.key,'aria-pressed':x.on?'true':'false','aria-label':x.full+': '+fmt(x.v),...(o.dis?{disabled:''}:{}),on:{click:()=>o.click(x)}},
   el('span',{cls:'vv'},cfmt(x.v)),el('span',{cls:'vt'},el('i',{style:'height:'+Math.max(1,100*x.v/mx)+'%'})),el('span',{cls:'vl'},x.label));tipOn(b,x.tip||[x.full,fmt(x.v)+' internações']);return b}));}
 function edu(m,u,q,...x){return {edu:[m?['O que mostra',m]:null,u?['Como usar',u]:null,q?['Para pensar',q]:null,...x.map(t=>Array.isArray(t)?t:t)]};}
-function panel(title,sub,...body){let h=sub;if(body[0]&&body[0].edu){h=[sub,...body[0].edu];body=body.slice(1)}return el('section',{cls:'card pn'},el('div',{cls:'pnh'},el('h3',null,title,h?helpBtn(h,title):null)),...body);}
+function panel(title,sub,...body){let h=null;if(body[0]&&body[0].edu){h=body[0].edu;body=body.slice(1)}return el('section',{cls:'card pn'},el('div',{cls:'pnh'},el('h3',null,title,h?helpBtn(h,title):null)),sub?el('p',{cls:'pns'},...[].concat(sub).flatMap((x,i)=>i?[el('br'),x]:[x])):null,...body);}
 function chip(label,clear){return el('button',{type:'button',cls:'chip on fx',on:{click:clear},'aria-label':'Tirar o filtro '+label},label,' ×');}
 let txtTimer=null;
+const NARROW='(max-width:760px)';const narrow=()=>!!(window.matchMedia&&matchMedia(NARROW).matches);
+const AGM={m1:'<1 ano','1a4':'1–4 anos','5a9':'5–9 anos','10a14':'10–14 anos','15a19':'15–19 anos','20a29':'20–29 anos','30a39':'30–39 anos','40a49':'40–49 anos','50a59':'50–59 anos','60a69':'60–69 anos','70a79':'70–79 anos','80+':'80 anos +'};
+const NDIS=D.dis.length,SDIS=D.dis.reduce((s,d)=>s+d.t,0);
+function ufList(geo,byReg){const lim=10;const show=byReg||state.ufAll||geo.length<=lim+1?geo:geo.slice(0,lim).concat(geo.slice(lim).filter(x=>x.on));
+ return el('div',null,hbars(show.map(x=>Object.assign({},x,{label:x.full})),{id:'geo',cls:'hc uf',click:x=>setS({loc:state.loc===x.key?'':x.key})}),
+  !byReg&&geo.length>lim+1?el('div',{cls:'more'},el('button',{type:'button',cls:'btn ghost sm','data-f':'ufall',on:{click:()=>setS({ufAll:!state.ufAll})}},state.ufAll?'Recolher':'Ver os '+geo.length+' estados')):null);}
 V.doencas=()=>{
  if(state.cap&&!D.dis.some(d=>d.cap===state.cap))state.cap='';
  const ix=ageIdx(),sel=state.sel?D.dis.find(d=>d.k===state.sel):null;
@@ -302,32 +335,32 @@ V.doencas=()=>{
  const kpi=(l,v,s)=>el('div',{cls:'kpi'},el('span',null,l),el('b',null,v),s?el('small',null,s):null);
  const lead=rk[0];
  const kp=el('div',{cls:'kpis'},
-  kpi(sel?'Internações desta doença':'Internações no filtro',semUf.length&&!inSel.length?'sem dado':fmt(total),locName()+', '+(mesOn()?mesTxt():ix.length?ix.length+(ix.length>1?' faixas marcadas':' faixa marcada'):'todas as idades')),
+  kpi(sel?'Internações desta doença':(!state.loc&&!ix.length&&!mesOn()&&!state.cap&&!state.txt.trim()?'Internações das '+NDIS+' doenças acompanhadas':'Internações no filtro'),semUf.length&&!inSel.length?'sem dado':fmt(total),locName()+', '+(mesOn()?mesTxt():ix.length?ix.length+(ix.length>1?' faixas marcadas':' faixa marcada'):'todas as idades')+(sel?'':!state.loc&&!ix.length&&!mesOn()&&!state.cap&&!state.txt.trim()?', 2025 · '+pct(SDIS,TOT)+' das '+fmt(TOT)+' internações SUS do ano':' · só as '+NDIS+' doenças acompanhadas')),
   kpi('Doenças no filtro',fmt(sel?1:forDis.filter(d=>val(d)>0).length),'de '+D.dis.length+' itens tabulados'),
   kpi(sel?'Posição no filtro':'Mais internações',sel?(rk.findIndex(d=>d.k===sel.k)+1)+'º lugar':(lead&&val(lead)?lead.n:'–'),sel?null:(lead&&val(lead)?pct(val(lead),forDis.reduce((s,d)=>s+val(d),0))+' do filtro':null)),
   mesOn()?kpi('Mês com mais internações',mT?MESL[topMes]:'–',mT?pct(mV[topMes],mT)+' do ano no filtro, '+locName():null):kpi('Faixa com mais internações',ageT?AGL[D.AG[topAge]]:'–',ageT?(ix.length?'entre as faixas marcadas, '+locName():pct(ageV[topAge],ageT)+' do total, '+locName()):null));
  /* gráfico de idade */
- const pAge=panel('Internações por faixa etária',locName()+' · clique numa ou mais faixas para filtrar o painel',
-  edu('Quantas internações aconteceram em cada faixa de idade. Cada coluna é uma faixa do DATASUS.','Clique numa coluna para filtrar o painel só por aquela idade. Clique de novo para tirar. Pode marcar várias.','Escolha uma doença na lista abaixo e veja aqui em que idade ela mais interna. Compare com outra doença.',['Idade e mês','o DATASUS não traz a idade separada por mês nesta tabela. Com um mês escolhido, este gráfico mostra o ano todo, e clicar numa faixa tira o filtro de mês.']),
-  mesOn()?el('p',{cls:'nt'},'Por idade só há o ano todo de 2025. Clicar numa faixa tira o filtro de mês.'):null,
-  vbars(D.AG.map((a,i)=>({key:a,label:AGS[a],full:AGL[a],v:ageV[i],on:state.ages.includes(a),tip:[AGL[a],fmt(ageV[i])+' internações',pct(ageV[i],ageT)+' da seleção']})),{id:'age',click:x=>setS({ages:state.ages.includes(x.key)?state.ages.filter(a=>a!==x.key):[...state.ages,x.key],mes:-1})}));
+ const pAge=panel('Internações por faixa etária',[locName()+' · ano todo de 2025 · internações','Valem os filtros de capítulo, local e doença. O mês não vale aqui: o DATASUS não traz idade por mês.'],
+  edu('Quantas internações aconteceram em cada faixa de idade. Cada barra é uma faixa do DATASUS.','Toque numa barra para filtrar o painel só por aquela idade. Toque de novo para tirar. Pode marcar várias.','Escolha uma doença na lista abaixo e veja aqui em que idade ela mais interna. Compare com outra doença.',['Idade e mês','o DATASUS não traz a idade separada por mês nesta tabela. Com um mês escolhido, este gráfico mostra o ano todo, e tocar numa faixa tira o filtro de mês.']),
+  mesOn()?el('p',{cls:'nt'},'Por idade só há o ano todo de 2025. Tocar numa faixa tira o filtro de mês.'):null,
+  (narrow()?hbars:vbars)(D.AG.map((a,i)=>({key:a,label:narrow()?AGM[a]:AGS[a],full:AGL[a],v:ageV[i],on:state.ages.includes(a),tip:[AGL[a],fmt(ageV[i])+' internações',pct(ageV[i],ageT)+' da seleção']})),{id:'age',cls:'hc',click:x=>setS({ages:state.ages.includes(x.key)?state.ages.filter(a=>a!==x.key):[...state.ages,x.key],mes:-1})}));
  /* top doenças */
  const nTop=state.nTop||15;const shown=rk.filter(d=>val(d)>0).slice(0,nTop);
  if(sel&&!shown.some(d=>d.k===sel.k)&&rk.some(d=>d.k===sel.k))shown.push(sel);
  const allV=forDis.reduce((s,d)=>s+val(d),0);
- const pDis=panel('Doenças que mais internam',locName()+' · '+(mesOn()?mesTxt():ix.length?'faixas marcadas':'todas as idades')+' · clique para destacar',
-  edu('As doenças (itens da Lista de Morbidade da CID-10) que mais internaram com os filtros escolhidos. O código colorido é o CID.','Clique numa doença para destacá-la: os outros gráficos passam a mostrar só ela, e aparece o detalhe com o código CID, o capítulo e a ficha clínica, quando existir. Clique de novo para voltar.',null,['Lista','começa com 15. Use Mostrar mais 15 para ver mais e Recolher para voltar às 15 primeiras.']),
+ const pDis=panel('Doenças que mais internam',[locName()+' · '+(mesOn()?mesTxt()+' · todas as idades':'ano todo de 2025 · '+(ix.length?'faixas marcadas':'todas as idades'))+' · internações','Valem todos os filtros. Toque numa doença para destacá-la nos outros gráficos.'],
+  edu('As doenças (itens da Lista de Morbidade da CID-10) que mais internaram com os filtros escolhidos. O código colorido é o CID.','Toque numa doença para destacá-la: os outros gráficos passam a mostrar só ela, e aparece o detalhe com o código CID, o capítulo e a ficha clínica, quando existir. Toque de novo para voltar.',null,['Lista','começa com 15. Use Mostrar mais 15 para ver mais e Recolher para voltar às 15 primeiras.']),
   shown.length?hbars(shown.map(d=>({key:d.k,label:d.n,tag:d.c,v:val(d),on:sel&&sel.k===d.k,tip:[d.c+' – '+d.n,fmt(val(d))+' internações',pct(val(d),allV)+' do filtro',capLabel(d.cap)]})),{id:'dis',click:x=>setS({sel:state.sel===x.key?'':x.key})}):el('p',{cls:'sem'},'Nenhuma doença com esses filtros.'),
   (rk.filter(d=>val(d)>0).length>nTop||nTop>15)?el('div',{cls:'more'},rk.filter(d=>val(d)>0).length>nTop?el('button',{type:'button',cls:'btn ghost sm','data-f':'mais',on:{click:()=>setS({nTop:nTop+15})}},'Mostrar mais 15'):null,nTop>15?el('button',{type:'button',cls:'btn ghost sm','data-f':'recolher',on:{click:()=>{setS({nTop:15});const p=document.querySelector('[data-f="mais"],[data-f="recolher"]');const s=p&&p.closest('.pn');if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'})}}},'Recolher'):null):null);
  /* meses */
- const pMes=panel('Internações por mês',locName()+' · clique num mês para filtrar',edu('Quantas internações entraram em cada mês de 2025.','Clique num mês para filtrar o painel inteiro por ele. Clique de novo para voltar ao ano todo.','Veja se a doença escolhida tem época, como dengue no primeiro semestre ou bronquiolite no outono.',['Que mês é este','é o mês de processamento da internação no SUS (competência), como o DATASUS publica. A internação entra no mês em que o hospital apresentou a conta, que costuma ser o mês da alta ou o seguinte. Somando os 12 meses dá o ano de 2025.']),
-  ix.length?el('p',{cls:'nt'},'Os meses mostram todas as idades, porque o DATASUS não separa mês por idade nesta tabela. Clicar num mês tira o filtro de idade.'):null,
-  vbars(MES.map((m,i)=>({key:String(i),label:m,full:MESL[i]+' de 2025',v:mV[i],on:state.mes===i,tip:[MESL[i]+' de 2025',fmt(mV[i])+' internações',pct(mV[i],mT)+' do ano no filtro']})),{id:'mes',cls:'mes',click:x=>{const m=+x.key;setS(state.mes===m?{mes:-1}:{mes:m,ages:[]})}}));
+ const pMes=panel('Internações por mês',[locName()+' · meses de 2025 (mês de processamento) · todas as idades · internações','Valem os filtros de capítulo, local e doença. A idade não vale aqui: o DATASUS não traz mês por idade.'],edu('Quantas internações entraram em cada mês de 2025.','Toque num mês para filtrar o painel inteiro por ele. Toque de novo para voltar ao ano todo.','Veja se a doença escolhida tem época, como dengue no primeiro semestre ou bronquiolite no outono.',['Que mês é este','é o mês de processamento da internação no SUS (competência), como o DATASUS publica. A internação entra no mês em que o hospital apresentou a conta, que costuma ser o mês da alta ou o seguinte. Somando os 12 meses dá o ano de 2025.']),
+  ix.length?el('p',{cls:'nt'},'Os meses mostram todas as idades, porque o DATASUS não separa mês por idade nesta tabela. Tocar num mês tira o filtro de idade.'):null,
+  hbars(MES.map((m,i)=>({key:String(i),label:MESL[i],full:MESL[i]+' de 2025',v:mV[i],on:state.mes===i,tip:[MESL[i]+' de 2025',fmt(mV[i])+' internações',pct(mV[i],mT)+' do ano no filtro']})),{id:'mes',cls:'mes hc',click:x=>{const m=+x.key;setS(state.mes===m?{mes:-1}:{mes:m,ages:[]})}}));
  /* capítulos */
  const capV={};base.forEach(d=>{capV[d.cap]=(capV[d.cap]||0)+val(d)});
  const capItems=Object.keys(capV).filter(k=>capV[k]>0).sort((a,b)=>capV[b]-capV[a]).map(k=>({key:k,label:`${D.caps[k].r} – ${D.caps[k].n}`,v:capV[k],on:state.cap===k||(sel&&!state.cap&&sel.cap===k),tip:[capLabel(k),'Códigos '+D.caps[k].f,fmt(capV[k])+' internações']}));
  const capMax=Math.max(5,nTop-6-(sel?5:0));const capShow=state.capAll||capItems.length<=capMax+1?capItems:capItems.slice(0,capMax).concat(capItems.slice(capMax).filter(x=>x.on));
- const pCap=panel('Capítulos da CID-10','Clique para filtrar por capítulo',edu('A CID-10 agrupa as doenças em capítulos por sistema ou tipo (ex.: aparelho respiratório). Aqui aparece quanto cada capítulo interna.','Clique num capítulo para ver só as doenças dele.','Mude a faixa de idade e veja quais capítulos sobem ou descem. Para entender os códigos, abra a aba Como ler o CID.'),capItems.length?hbars(capShow,{id:'cap',click:x=>setS({cap:state.cap===x.key?'':x.key,sel:''})}):el('p',{cls:'sem'},'Sem dados.'),
+ const pCap=panel('Capítulos da CID-10',[locName()+' · '+(mesOn()?mesTxt()+' · todas as idades':'ano todo de 2025 · '+(ix.length?'faixas marcadas':'todas as idades'))+' · soma das '+NDIS+' doenças acompanhadas, não o total do capítulo','Valem os filtros de idade, mês, local e busca. O capítulo e a doença escolhidos ficam em destaque.'],edu('A CID-10 agrupa as doenças em capítulos por sistema ou tipo (ex.: aparelho respiratório). Aqui aparece quanto cada capítulo interna.','Toque num capítulo para ver só as doenças dele.','Mude a faixa de idade e veja quais capítulos sobem ou descem. Para entender os códigos, abra a aba Como ler o CID.'),capItems.length?hbars(capShow,{id:'cap',click:x=>setS({cap:state.cap===x.key?'':x.key,sel:''})}):el('p',{cls:'sem'},'Sem dados.'),
   capItems.length>capMax+1?el('div',{cls:'more'},el('button',{type:'button',cls:'btn ghost sm','data-f':'capall',on:{click:()=>setS({capAll:!state.capAll})}},state.capAll?'Recolher':'Ver todos os '+capItems.length+' capítulos')):null);
  /* estados */
  const ufSet=D.dis.filter(d=>d.uf&&matchTxt(d)&&(!state.cap||d.cap===state.cap)&&(!sel||d.k===sel.k));
@@ -336,24 +369,24 @@ V.doencas=()=>{
  const geo=byReg?Object.keys(REG).map(r=>({key:r,label:r==='Centro-Oeste'?'C-Oeste':r,full:'Região '+r,v:REG[r].reduce((s,u)=>s+ufV[D.UFS.indexOf(u)],0)})):D.UFS.map((u,i)=>({key:u,label:u,full:UFN[u],v:ufV[i]})).sort((a,b)=>b.v-a.v);
  const geoT=geo.reduce((s,x)=>s+x.v,0);geo.forEach(x=>{x.on=!!state.loc&&(state.loc===x.key||(REG[state.loc]||[]).includes(x.key)||(REG[x.key]||[]).includes(state.loc));x.tip=[x.full,fmt(x.v)+' internações',pct(x.v,geoT)+' do Brasil nesta seleção']});
  const seg=el('div',{cls:'seg'},el('button',{type:'button',cls:byReg?'':'on','data-f':'seg:uf',on:{click:()=>setS({ufMode:'uf'})}},'Estados'),el('button',{type:'button',cls:byReg?'on':'','data-f':'seg:reg',on:{click:()=>setS({ufMode:'reg'})}},'Regiões'));
- const pUf=panel('Internações por local de residência',(mesOn()?mesTxt():ix.length?'Faixas marcadas':'Todas as idades')+' · clique para filtrar',edu('Quantas internações por estado ou região de residência do paciente. Os números são totais, não taxas: estados com mais gente aparecem maiores.','Use Estados ou Regiões e clique numa barra para filtrar o painel por aquele local.',null,['Dados',`Todos os ${D.dis.length} itens estão tabulados no DATASUS por estado, por faixa etária (27 estados × 12 faixas) e por mês (27 estados × 12 meses), então os filtros de idade e de mês também valem aqui.`]),seg,
-  sel&&!sel.uf?el('p',{cls:'sem'},'Esta doença ainda não foi tabulada por estado.'):el('div',{cls:'hscroll'},vbars(geo,{id:'geo',click:x=>setS({loc:state.loc===x.key?'':x.key})})),
+ const pUf=panel('Internações por local de residência',['Estado de residência · '+(mesOn()?mesTxt()+' · todas as idades':'ano todo de 2025 · '+(ix.length?'faixas marcadas':'todas as idades'))+' · internações','Valem os filtros de idade, mês, capítulo e doença. O local escolhido fica em destaque.'],edu('Quantas internações por estado ou região de residência do paciente. Os números são totais, não taxas: estados com mais gente aparecem maiores.','Use Estados ou Regiões e toque numa barra para filtrar o painel por aquele local.',null,['Dados',`Todos os ${D.dis.length} itens estão tabulados no DATASUS por estado, por faixa etária (27 estados × 12 faixas) e por mês (27 estados × 12 meses), então os filtros de idade e de mês também valem aqui.`]),seg,
+  sel&&!sel.uf?el('p',{cls:'sem'},'Esta doença ainda não foi tabulada por estado.'):(narrow()?ufList(geo,byReg):el('div',{cls:'sx'},el('div',{cls:'hscroll'},vbars(geo,{id:'geo',click:x=>setS({loc:state.loc===x.key?'':x.key})})))),
   null);
  /* detalhe */
  let pDet;
  if(sel){const c=D.caps[sel.cap];pDet=el('section',{cls:'card pn det'},el('div',{cls:'pnh'},el('h3',null,sel.n),el('button',{type:'button',cls:'lnk',on:{click:()=>setS({sel:''})}},'Fechar')),
   el('p',{style:'margin:0 0 8px'},cidTag(sel.c),`Capítulo ${c.r} (${c.f}) – ${c.n}`),
   el('p',{style:'margin:0 0 10px'},`${fmt(sel.t)} internações em 2025 no Brasil, todas as idades. Faixa com mais internações no Brasil: ${AGL[D.AG[sel.a.indexOf(Math.max(...sel.a))]]}.`+(state.loc?(sel.uf?` Em ${locName()}: ${fmt(locVals(sel))} internações, todas as idades.`:` Sem dado por estado para ${locName()}.`):'')+(ix.length&&(!state.loc||sel.uf)?` Nas faixas marcadas${state.loc?', em '+locName():', no Brasil'}: ${fmt(val(sel))}.`:'')+(mesOn()?` Em ${mesTxt()}${state.loc?', em '+locName():', no Brasil'}: ${fmt(val(sel))}.`:'')),
-  el('div',{cls:'row'},sel.sh?el('button',{type:'button',cls:'btn',on:{click:()=>location.hash='#ficha-'+sel.sh}},'Abrir ficha clínica'):el('span',{cls:'sem'},'Ainda sem ficha clínica: nenhum protocolo oficial lido para ela.'),sel.sh?el('button',{type:'button',cls:'btn ghost',on:{click:()=>location.hash='#ficha-'+sel.sh}},'Estudar com autoteste'):null));}
+  el('div',{cls:'row'},sel.sh?el('button',{type:'button',cls:'btn',on:{click:()=>location.hash='#ficha-'+sel.sh}},'Abrir ficha clínica'):el('span',{cls:'semf'},el('span',{cls:'tag t-acc'},'Ficha ainda não publicada'),'Ela só entra depois de lida a fonte oficial.'),sel.sh?el('button',{type:'button',cls:'btn ghost',on:{click:()=>location.hash='#ficha-'+sel.sh}},'Estudar com autoteste'):null));}
  else pDet=null;
  /* tabela */
  const tb=el('div');drawTable(tb);
  const det=el('details',{cls:'card',...(state.tblOpen?{open:''}:{}),on:{toggle:e=>{state.tblOpen=e.target.open}}},el('summary',null,'Tabela completa (ranking por faixa)'),
   state.ages.length>1?el('label',{style:'display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:14px'},el('input',{type:'checkbox',style:'width:22px;height:22px',...(state.comum?{checked:''}:{}),on:{change:e=>{state.comum=e.target.checked;state.tblOpen=true;render()}}}),'Só as que estão entre as 20 primeiras em todas as faixas marcadas'):null,tb);
  return el('div',{cls:'dashwrap'},
-  el('div',{cls:'dh'},el('div',null,el('h1',null,'Painel: doenças por faixa etária'),el('p',{cls:'lead'},'Internações pagas pelo SUS em 2025 (SIH/SUS, por local de residência e diagnóstico principal). Clique nas barras: os outros gráficos se filtram na hora.'))),
-  el('details',{cls:'card guia',...(store.get('guiaFechado',false)?{}:{open:''}),on:{toggle:e=>store.set('guiaFechado',!e.target.open)}},el('summary',null,'Como usar este painel (1 minuto)'),el('ol',null,el('li',null,'Comece pelos filtros de cima ou clique direto numa barra de qualquer gráfico.'),el('li',null,'Tudo o que você clicar vira um filtro e aparece em “Filtros ativos”. Toque no × para tirar um, ou em Limpar tudo.'),el('li',null,'Escolha uma doença para ver em que idade e onde ela mais interna, e abra a ficha clínica quando houver.'),el('li',null,'Passe o mouse sobre as barras para ver o número exato e a porcentagem.'))),
-  el('div',{cls:'card slicers'},el('div',{cls:'sl-age'},el('label',{cls:'f'},'Grupos de idade ',helpBtn('Atalhos que marcam várias faixas de uma vez. Para uma faixa só, clique na coluna dela no gráfico de idade.','grupos de idade')),pres),el('div',null,el('label',{cls:'f'},'Capítulo da CID-10'),capSel),el('div',null,el('label',{cls:'f'},'Local ',helpBtn('Brasil, uma região ou um estado. Todos os gráficos e o filtro de idade passam a valer para o local escolhido.','local')),locSel),el('div',null,el('label',{cls:'f'},'Doença ou CID ',helpBtn('Digite parte do nome ou um código, como J21. Não precisa de acento.','busca')),txt),el('div',null,el('label',{cls:'f'},'Mês ',helpBtn('Mês de processamento da internação no SUS (competência), como o DATASUS publica. Vale para todos os gráficos, menos o de idade: o DATASUS não separa idade por mês nesta tabela, então escolher um mês tira o filtro de idade.','mês')),mesSel)),
+  el('div',{cls:'dh'},el('div',null,el('h1',null,'Painel de internações SUS 2025'),el('p',{cls:'lead'},richText('Internações pagas pelo SUS em 2025, contadas pelo local de residência e pelo diagnóstico principal. Toque numa barra para filtrar: os outros gráficos mudam na hora.'),' Fonte: DATASUS, ',citeLink('R1','2025')))),
+  el('details',{cls:'card guia',...(store.get('guiaFechado',true)?{}:{open:''}),on:{toggle:e=>store.set('guiaFechado',!e.target.open)}},el('summary',null,'Primeira vez? Como usar o painel (1 minuto)'),el('ol',null,el('li',null,'Comece pelos filtros de cima ou toque direto numa barra de qualquer gráfico.'),el('li',null,'Tudo o que você tocar vira um filtro e aparece em “Filtros ativos”. Toque no × para tirar um, ou em Limpar tudo.'),el('li',null,'Escolha uma doença para ver em que idade e onde ela mais interna, e abra a ficha clínica quando houver.'),el('li',null,'Toque de novo na mesma barra para desfazer. No celular, o número exato fica ao lado de cada barra; no computador, aparece ao apontar o mouse.'))),
+  el('div',{cls:'card slicers'},el('div',{cls:'sl-age'},el('label',{cls:'f'},'Grupos de idade ',helpBtn('Atalhos que marcam várias faixas de uma vez. Para uma faixa só, toque na barra dela no gráfico de idade.','grupos de idade')),pres),el('div',null,el('label',{cls:'f'},'Capítulo da CID-10'),capSel),el('div',null,el('label',{cls:'f'},'Local ',helpBtn('Brasil, uma região ou um estado. Todos os gráficos e o filtro de idade passam a valer para o local escolhido.','local')),locSel),el('div',null,el('label',{cls:'f'},'Doença ou CID ',helpBtn('Digite parte do nome ou um código, como J21. Não precisa de acento.','busca')),txt),el('div',null,el('label',{cls:'f'},'Mês ',helpBtn('Mês de processamento da internação no SUS (competência), como o DATASUS publica. Vale para todos os gráficos, menos o de idade: o DATASUS não separa idade por mês nesta tabela, então escolher um mês tira o filtro de idade.','mês')),mesSel)),
   act.length?el('div',{cls:'chips fxrow'},el('span',{cls:'f'},'Filtros ativos:'),...act):null,
   kp,
   semUf.length?el('div',{cls:'note'},`Sem dado por estado para ${semUf.length===1?'este item':semUf.length+' itens'} (${semUf.slice(0,3).map(d=>d.n).join('; ')}${semUf.length>3?'…':''}). Eles ficaram fora dos números de ${locName()}: não quer dizer que não houve internação.`):null,
@@ -393,12 +426,12 @@ function distBlock(d){const mx=Math.max(...d.a);const g=el('div',{cls:'dist'});D
 V.item=(k)=>{const d=D.dis.find(x=>x.k===k);if(!d)return [el('p',null,'Item não encontrado.')];const c=D.caps[d.cap];
  return [el('a',{href:'#doencas'},'‹ Voltar ao ranking'),el('h1',null,d.n),el('p',null,cidTag(d.c),`Capítulo ${c.r} (${c.f}) – ${c.n}`),
  el('div',{cls:'card'},el('h3',null,`Internações SUS em 2025: ${fmt(d.t)}`),distBlock(d),el('p',{cls:'lead',style:'font-size:13px;margin:8px 0 0'},'Fonte: ',citeLink('R1','2025'))),
- el('div',{cls:'note'},'Ainda não há ficha clínica desta doença: nenhum protocolo oficial foi lido para ela até agora. Pela regra da página, nada é escrito sem fonte oficial.')];};
+ el('div',{cls:'card prod'},el('p',{cls:'semf',style:'margin:0'},el('span',{cls:'tag t-acc'},'Ficha ainda não publicada'),'Pela regra da página, a ficha só entra depois de lida a fonte oficial. Os números acima já valem.'))];};
 
 /* FICHAS */
 V.fichas=()=>{const st=studied(),sr=srs();return [el('h1',null,'Fichas clínicas'),el('p',{cls:'lead'},'Cada ficha segue o roteiro de 19 itens. O que o documento oficial não traz aparece como “sem fonte oficial lida”.'),
  el('div',{cls:'grid'},...D.sheets.map(s=>{const d=D.dis.find(x=>x.k===s.lista[0]);return el('button',{cls:'tile',type:'button',on:{click:()=>location.hash='#ficha-'+s.id}},el('b',null,s.nome),el('span',null,s.cid.slice(0,2).map(c=>c[0]+' – '+c[1]).join(' · ')),el('div',{style:'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap'},el('span',{cls:'tag t-acc'},REFS[s.fonte].s),st[s.id]?el('span',{cls:'tag t-ok'},'estudada'):null,sr[s.id]&&sr[s.id].due<=today()?el('span',{cls:'tag t-warn'},'revisar hoje'):null))})),
- el('h2',null,'Ainda sem ficha'),el('p',{cls:'lead'},'Pneumonia, bronquiolite, septicemia, infarto, AVC, asma, colelitíase, apendicite, infecção urinária, transtornos de humor, HIV e as demais do ranking ainda não têm protocolo oficial lido. Elas aparecem no ranking com os números do DATASUS.')];};
+ el('div',{cls:'card prod',style:'margin-top:22px'},el('h2',null,'Próximas fichas',el('span',{cls:'tag t-acc'},'em produção')),el('p',null,'Pneumonia, bronquiolite, septicemia, infarto, AVC, asma, colelitíase, apendicite, infecção urinária, transtornos de humor e HIV. Cada ficha só é publicada depois de lida a fonte oficial.'),el('p',null,'Enquanto isso, os números dessas e das outras doenças já estão no painel.'),el('button',{cls:'btn ghost',type:'button',on:{click:()=>location.hash='#doencas'}},'Ver no painel'))];};
 function epi(s){const ds=D.dis.filter(d=>s.lista.includes(d.k));if(!ds.length)return null;const sum={k:'',a:D.AG.map((_,i)=>ds.reduce((t,d)=>t+d.a[i],0)),t:ds.reduce((t,d)=>t+d.t,0)};const top=D.AG[sum.a.indexOf(Math.max(...sum.a))];
  return el('div',{cls:'card'},el('h3',null,'Internações no SUS em 2025'),el('p',{style:'margin:0 0 10px'},`${fmt(sum.t)} internações (${ds.map(d=>d.c+' – '+d.n).join('; ')}). Faixa com mais internações: ${AGL[top]}.`),distBlock(sum),s.listaNota?el('p',{cls:'sem'},s.listaNota):null,el('p',{cls:'lead',style:'font-size:13px;margin:8px 0 0'},'Fonte: ',citeLink('R1','2025')));}
 function secList(s,i){const it=s.s[String(i)];if(!it)return el('p',{cls:'sem'},D.sem);return el('ul',null,...it.map(x=>el('li',null,richText(x[0]),citeLink(x[1],x[2]))));}
@@ -606,14 +639,23 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))sres.classLi
 qi.addEventListener('keydown',e=>{if(e.key==='Escape'){sres.classList.remove('on');qi.blur()}});
 
 function render(top){pop.style.display='none';if(typeof tt!=='undefined')tt.style.display='none';const ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.f:null,ss=ae&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;const h=decodeURIComponent(location.hash.slice(1))||'inicio';let v;
- if(h.startsWith('ficha-'))v=V.ficha(h.slice(6));else if(h.startsWith('item-'))v=V.item(h.slice(5));else v=(V[h]||V.inicio)();
+ try{if(h.startsWith('ficha-'))v=V.ficha(h.slice(6));else if(h.startsWith('item-'))v=V.item(h.slice(5));else v=(V[h]||V.inicio)();}catch(e){console.error(e);v=[el('div',{cls:'note'},'Esta parte da página não carregou neste navegador. Atualize a página; se continuar, use o menu para abrir outra aba.')]}
  const main=$('#main');main.replaceChildren(...[].concat(v).filter(x=>x!=null&&x!==false));
  const hk=h.startsWith('ficha-')?'ficha':h.startsWith('item-')?'item':(V[h]?h:'inicio');const h1=main.querySelector('h1');if(h1&&HELP[hk])h1.append(' ',helpBtn(HELP[hk],'esta aba'));
  main.classList.toggle('wide',h==='doencas');if(!top&&fk){const n=main.querySelector('[data-f="'+CSS.escape(fk)+'"]');if(n){n.focus({preventScroll:true});if(ss&&n.setSelectionRange)try{n.setSelectionRange(ss[0],ss[1])}catch(e){}}}
  const key=h.startsWith('ficha-')||h.startsWith('item-')?(h.startsWith('item')?'doencas':'fichas'):h;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key));
- if(top&&h!=='referencias')scrollTo(0,0);}
-addEventListener('hashchange',()=>{if(!document.body.classList.contains('locked'))render(true)});startGate();
+ if(top&&h!=='referencias')scrollTo(0,0);try{afterRender(top)}catch(e){}}
+addEventListener('hashchange',()=>{if(!document.body.classList.contains('locked'))render(true)});
+function upd(w){const sc=w.firstElementChild;if(!sc)return;w.classList.toggle('l',sc.scrollLeft>4);w.classList.toggle('r',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-4);}
+function hints(){document.querySelectorAll('.sx').forEach(w=>{if(!w._h&&w.firstElementChild){w._h=1;w.firstElementChild.addEventListener('scroll',()=>upd(w),{passive:true})}upd(w)});}
+function afterRender(top){const nv=document.getElementById('nav'),a=nv&&nv.querySelector('a.on');if(top&&a&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=Math.max(0,a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2);hints();}
+addEventListener('resize',hints);
+const totop=el('button',{type:'button',id:'totop','aria-label':'Voltar ao topo',title:'Voltar ao topo',on:{click:()=>scrollTo({top:0,behavior:'smooth'})}},'↑');document.body.append(totop);
+const hdr=document.querySelector('header');let hcmp=false;
+addEventListener('scroll',()=>{const y=scrollY;totop.classList.toggle('on',y>700);if(!hcmp&&y>140){hcmp=true;hdr.classList.add('hcmp')}else if(hcmp&&y<40){hcmp=false;hdr.classList.remove('hcmp')}},{passive:true});
+if(window.matchMedia){const mq=matchMedia(NARROW);const f=()=>{if(location.hash.startsWith('#doencas')&&!document.getElementById('gate'))render()};if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f);}
+startGate();
 }
 </script>
 </body>
