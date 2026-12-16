@@ -157,6 +157,7 @@ details.card summary{padding:10px 0;margin:-10px 0}
 #totop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font:700 22px/1 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.16);display:none;align-items:center;justify-content:center;cursor:pointer}#totop.on{display:flex}
 @media(max-width:640px){header.hcmp .brand,header.hcmp .ig{display:none}header.hcmp .top{padding-top:8px}}
 button.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+body:has(main.wide) .top,body:has(main.wide) #navw{max-width:1400px}
 .hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.hero .big{font-size:30px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
 .tri{margin:0 0 16px;padding-left:20px}.tri li{margin:5px 0}.lnk2{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .prod{background:var(--accbg);border-color:transparent}.prod h2{margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prod p{margin:0 0 6px}
@@ -362,7 +363,7 @@ V.doencas=()=>{
  /* meses */
  const pMes=panel('Internações por mês',[locName()+' · meses de 2025 (mês de processamento) · todas as idades · internações','Valem os filtros de capítulo, local e doença. A idade não vale aqui: o DATASUS não traz mês por idade.'],edu('Quantas internações entraram em cada mês de 2025.','Toque num mês para filtrar o painel inteiro por ele. Toque de novo para voltar ao ano todo.','Veja se a doença escolhida tem época, como dengue no primeiro semestre ou bronquiolite no outono.',['Que mês é este','é o mês de processamento da internação no SUS (competência), como o DATASUS publica. A internação entra no mês em que o hospital apresentou a conta, que costuma ser o mês da alta ou o seguinte. Somando os 12 meses dá o ano de 2025.']),
   ix.length?el('p',{cls:'nt'},'Os meses mostram todas as idades, porque o DATASUS não separa mês por idade nesta tabela. Tocar num mês tira o filtro de idade.'):null,
-  (narrow()?hbars:vbars)(MES.map((m,i)=>({key:String(i),label:narrow()?MESL[i]:m,full:MESL[i]+' de 2025',v:mV[i],on:state.mes===i,tip:[MESL[i]+' de 2025',fmt(mV[i])+' internações',pct(mV[i],mT)+' do ano no filtro']})),{id:'mes',cls:'mes hc',click:x=>{const m=+x.key;setS(state.mes===m?{mes:-1}:{mes:m,ages:[]})}}));
+  hbars(MES.map((m,i)=>({key:String(i),label:MESL[i],full:MESL[i]+' de 2025',v:mV[i],on:state.mes===i,tip:[MESL[i]+' de 2025',fmt(mV[i])+' internações',pct(mV[i],mT)+' do ano no filtro']})),{id:'mes',cls:'mes hc',click:x=>{const m=+x.key;setS(state.mes===m?{mes:-1}:{mes:m,ages:[]})}}));
  /* capítulos */
  const capV={};base.forEach(d=>{capV[d.cap]=(capV[d.cap]||0)+val(d)});
  const capItems=Object.keys(capV).filter(k=>capV[k]>0).sort((a,b)=>capV[b]-capV[a]).map(k=>({key:k,label:`${D.caps[k].r} – ${D.caps[k].n}`,v:capV[k],on:state.cap===k||(sel&&!state.cap&&sel.cap===k),tip:[capLabel(k),'Códigos '+D.caps[k].f,fmt(capV[k])+' internações']}));
